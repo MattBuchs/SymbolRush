@@ -1,17 +1,24 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-    content: [
-        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    ],
+const config = {
+    content: ["./src/**/*.{js,jsx}"],
     theme: {
         extend: {
             colors: {
-                background: "var(--background)",
-                foreground: "var(--foreground)",
+                ink: "#101830",
+                sky: "#22aee0",
+                gold: "#ffb722",
+                coral: "#f7644a",
+                mint: "#37c48a",
+                lilac: "#a99bff",
+                paper: "#fffdf7",
+            },
+            fontFamily: {
+                display: ["var(--font-display)", "Impact", "sans-serif"],
+                body: ["var(--font-body)", "system-ui", "sans-serif"],
             },
         },
     },
-    plugins: [require("tailwindcss-3d")],
+    plugins: [],
 };
+
+export default config;

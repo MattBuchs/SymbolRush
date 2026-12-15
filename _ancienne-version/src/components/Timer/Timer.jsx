@@ -6,6 +6,7 @@ export default function Timer({
     isGameStarted,
     setGameStarted,
     setSettingsDisplayed,
+    isFinished,
 }) {
     const [countdown, setCountdown] = useState(3); // Compte à rebours de 3 secondes
     const [isCountingDown, setIsCountingDown] = useState(false);
@@ -16,6 +17,7 @@ export default function Timer({
         hours: hoursTimer,
         start: startTimer,
         restart: restartTimer,
+        pause: pauseTimer,
     } = useTimer({
         expiryTimestamp: settings.expiryTimestamp.value * 60,
         onExpire: () => setGameStarted(false),
@@ -26,7 +28,19 @@ export default function Timer({
         hours: hoursStopwatch,
         reset: resetStopwatch,
         start: startStopwatch,
+        pause: pauseStopwatch,
     } = useStopwatch();
+
+    useEffect(() => {
+        if (isFinished) {
+            if (settings.timerType === "timer") {
+                pauseTimer();
+            }
+            if (settings.timerType === "stopwatch") {
+                pauseStopwatch();
+            }
+        }
+    }, [isFinished]);
 
     useEffect(() => {
         if (isCountingDown && countdown > 0) {

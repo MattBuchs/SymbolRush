@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SymbolRush
 
-## Getting Started
+Deux cartes, un seul symbole en commun : trouve-le le plus vite possible.
 
-First, run the development server:
+## Lancer le projet
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # règles du jeu
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En production, définis `NEXT_PUBLIC_SITE_URL` (ex. `https://symbolrush.fr`) pour que les aperçus
+de lien pointent vers la bonne adresse. Sur Vercel, elle est détectée automatiquement.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Organisation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/game/` : règles en JavaScript pur, sans React (testées dans `tests/`)
+  - `deck.js` : génération et mise en page des cartes
+  - `solo.js` : Rush, Sprint, Défi du jour, Partie libre
+  - `table.js` : Arène et Duel
+  - `modes.js` : réglages des modes, paliers du Rush, niveau des robots
+  - `packs.js` : packs de symboles (57 symboles minimum chacun)
+  - `progress.js` : expérience, badges, records, série quotidienne
+  - `challenge.js` : liens de défi et textes de partage
+- `src/components/` : `home/` (accueil), `play/` (parties et résultats), `ui/` (briques communes)
+- `src/hooks/` : boucle de jeu, sons, sauvegarde
 
-## Learn More
+Il n'y a pas de serveur : la progression est gardée dans le navigateur, et les défis tiennent
+entièrement dans leur lien.
 
-To learn more about Next.js, take a look at the following resources:
+## À savoir
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Le nombre de symboles par carte doit être un nombre premier + 1 (3, 4, 6, 8, 12, 14, 18, 20).
+  Sinon, deux cartes peuvent avoir zéro ou plusieurs symboles communs.
+- Modifier `packs.js`, `deck.js` ou `rng.js` change les cartes du Défi du jour et des liens déjà envoyés.

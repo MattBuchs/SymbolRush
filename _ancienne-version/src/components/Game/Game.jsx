@@ -21,6 +21,7 @@ export default function Game({ setFictionalCard }) {
     const [animatedStart, setAnimatedStart] = useState(false);
     const [gameStarted, setGameStarted] = useState(false);
     const [settingsDisplayed, setSettingsDisplayed] = useState(true);
+    const [isFinished, setIsFinished] = useState(false);
     const [settings, setSettings] = useState({
         expiryTimestamp: localStorageSettings?.expiryTimestamp || {
             value: 1,
@@ -53,7 +54,8 @@ export default function Game({ setFictionalCard }) {
                 setAnimatedCard,
                 setAnimatedCard2,
                 setCardsDisplayed,
-                setCardsIndex
+                setCardsIndex,
+                setIsFinished
             );
         },
         [
@@ -66,6 +68,7 @@ export default function Game({ setFictionalCard }) {
             setAnimatedCard2,
             setCardsDisplayed,
             setCardsIndex,
+            setIsFinished,
         ]
     );
 
@@ -157,7 +160,27 @@ export default function Game({ setFictionalCard }) {
                                                 disabled={index <= 0}
                                                 className={`${
                                                     settings.nbSymbolPerCard
-                                                        .class
+                                                        .value > 5
+                                                        ? settings
+                                                              .nbSymbolPerCard
+                                                              .value > 8
+                                                            ? settings
+                                                                  .nbSymbolPerCard
+                                                                  .value >= 12
+                                                                ? settings
+                                                                      .nbSymbolPerCard
+                                                                      .value >
+                                                                  15
+                                                                    ? settings
+                                                                          .nbSymbolPerCard
+                                                                          .value >
+                                                                      18
+                                                                        ? "text-[220%]"
+                                                                        : "text-[200%]"
+                                                                    : "text-[250%]"
+                                                                : "text-[280%]"
+                                                            : "text-[320%]"
+                                                        : "text-[380%]"
                                                 } transition-transform${
                                                     index > 0
                                                         ? " hover:scale-[0.93] hover:opacity-85"
@@ -187,6 +210,7 @@ export default function Game({ setFictionalCard }) {
                         setGameStarted={setGameStarted}
                         timerType={settings.timerType}
                         setSettingsDisplayed={setSettingsDisplayed}
+                        isFinished={isFinished}
                     />
                 </div>
             )}

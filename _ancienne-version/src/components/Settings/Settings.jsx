@@ -12,10 +12,29 @@ export default function Settings({
         const { name, value } = e.target;
         if (value > settings[name].max || value < settings[name].min) return;
 
-        setSettings((prevSettings) => ({
-            ...prevSettings,
-            [name]: { ...prevSettings[name], value: parseInt(value) },
-        }));
+        if (name === "nbSymbolPerCard") {
+            const max = parseInt(value) * (parseInt(value) - 1) + 1;
+            setSettings((prevSettings) => ({
+                ...prevSettings,
+                nbSymbolPerCard: {
+                    ...prevSettings.nbSymbolPerCard,
+                    value: parseInt(value),
+                },
+                nbCards: {
+                    ...prevSettings.nbCards,
+                    max,
+                    value:
+                        prevSettings.nbCards.value > max
+                            ? max
+                            : prevSettings.nbCards.value,
+                },
+            }));
+        } else {
+            setSettings((prevSettings) => ({
+                ...prevSettings,
+                [name]: { ...prevSettings[name], value: parseInt(value) },
+            }));
+        }
     };
 
     useEffect(() => {
@@ -45,7 +64,7 @@ export default function Settings({
             {isSettingsOpen && isSettingsDisplayed && (
                 <section className="absolute top-0 bottom-0 right-0 left-0 overflow-hidden xl:bottom-auto xl:left-auto xl:w-[400px] xl:h-auto xl:m-2 xl:rounded xl:border xl:border-black/30 xl:shadow">
                     <div
-                        className={`absolute z-50 bg-slate-100 w-full bottom-0 py-3 border-t border-black xl:static xl:h-auto ${
+                        className={`absolute z-50 bg-slate-100 xl:bg-stone-200 w-full bottom-0 py-3 border-t border-black xl:static xl:h-auto ${
                             windowWidth <= 1280 ? "translate-y-full" : ""
                         } ${
                             isSettingsOpen && windowWidth <= 1280

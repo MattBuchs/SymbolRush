@@ -8,13 +8,18 @@ export const handleCheckSymbol = (
     setAnimatedCard,
     setAnimatedCard2,
     setCardsDisplayed,
-    setCardsIndex
+    setCardsIndex,
+    setIsFinished
 ) => {
     const symbol = e.target.textContent;
     const isGoodSymbol = cards[cardsIndex - 3].includes(symbol);
 
     if (counter < 3) {
         setFictionalCard(false);
+    }
+
+    if (counter < 2) {
+        setIsFinished(true);
     }
 
     if (isGoodSymbol) {
